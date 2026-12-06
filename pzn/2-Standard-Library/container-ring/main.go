@@ -29,4 +29,15 @@ func main() {
 		fmt.Printf("request %d -> %s\n", req, r.Value)
 		r = r.Next()
 	}
+
+	r2 := ring.New(4)
+	for i := 1; i <= 4; i++ {
+		r2.Value = i
+		r2 = r2.Next()
+	}
+
+	fmt.Println(r2.Value)        
+	fmt.Println(r2.Next().Value)  
+	fmt.Println(r2.Prev().Value)  
+	fmt.Println(r2.Move(6).Value) 
 }
