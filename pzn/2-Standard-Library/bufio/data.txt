@@ -1,0 +1,7 @@
+Belajar Golang itu menyenangkan
+Package bufio membaca data dengan buffer
+Scanner membaca file baris demi baris
+Reader cocok untuk input dari keyboard
+Writer wajib diakhiri dengan Flush
+Jangan lupa defer file.Close()
+Terima kasih Programmer Zaman Now
