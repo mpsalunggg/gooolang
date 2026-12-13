@@ -55,5 +55,23 @@ func main() {
 	writer := bufio.NewWriter(os.Stdout)
 	writer.WriteString("halo dari bufio\n")
 	fmt.Fprintf(writer, "angka %d\n", 7)
-	writer.Flush()
+	defer writer.Flush()
+
+	w := bufio.NewWriter(os.Stdout)
+	w.WriteString("Haloo dari bufioasdasdad\n")
+	defer w.Flush()
+
+	file2, err := os.Create("hasil.txt")
+	if err != nil {
+		panic(err)
+	}
+	defer file2.Close()
+
+	writer2 := bufio.NewWriter(file2)
+	defer writer2.Flush()
+
+	for i := 1; i < 1000; i++ {
+		fmt.Fprintf(writer2, "bari ke-%d\n", i)
+	}
+
 }
