@@ -8,8 +8,11 @@ package simple
 
 // Injectors from injector.go:
 
-func InitializedService() *SimpleService {
-	simpleRepository := NewSimpleRepository()
-	simpleService := NewSimpleService(simpleRepository)
-	return simpleService
+func InitializedService(isError bool) (*SimpleService, error) {
+	simpleRepository := NewSimpleRepository(isError)
+	simpleService, err := NewSimpleService(simpleRepository)
+	if err != nil {
+		return nil, err
+	}
+	return simpleService, nil
 }
