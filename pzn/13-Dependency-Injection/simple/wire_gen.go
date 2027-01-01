@@ -95,6 +95,15 @@ func InitializedOrderService() *OrderService {
 	return orderService
 }
 
+func InitializedConnection(name string) (*Connection, func()) {
+	file, cleanup := NewFile(name)
+	connection, cleanup2 := NewConnection(file)
+	return connection, func() {
+		cleanup2()
+		cleanup()
+	}
+}
+
 // injector.go:
 
 var fooSet = wire.NewSet(NewFooRepisotory, NewFooService)

@@ -87,3 +87,12 @@ func InitializedOrderService() *OrderService {
 
 	return nil
 }
+
+func InitializedConnection(name string) (*Connection, func()) {
+	wire.Build(
+		NewFile,
+		NewConnection,
+	)
+
+	return nil, nil
+}

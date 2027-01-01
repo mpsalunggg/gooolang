@@ -38,3 +38,10 @@ func TestFooBarUsingValue(t *testing.T) {
 	assert.Same(t, first.Foo, second.Foo)
 	assert.Same(t, first.Bar, second.Bar)
 }
+
+func TestConnection(t *testing.T) {
+	connection, cleanUp := simple.InitializedConnection("database")
+
+	assert.NotNil(t, connection)
+	cleanUp()
+}
