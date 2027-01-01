@@ -1,0 +1,29 @@
+### Get all categories
+GET http://localhost:8181/api/categories
+X-API-Key: RAHASIA
+
+### Create category
+POST http://localhost:8181/api/categories
+X-API-Key: RAHASIA
+Content-Type: application/json
+
+{
+  "name": "Gadget"
+}
+
+### Get category by id
+GET http://localhost:8181/api/categories/1
+X-API-Key: RAHASIA
+
+### Update category
+PUT http://localhost:8181/api/categories/1
+X-API-Key: RAHASIA
+Content-Type: application/json
+
+{
+  "name": "Fashion"
+}
+
+### Delete category
+DELETE http://localhost:8181/api/categories/1
+X-API-Key: RAHASIA
