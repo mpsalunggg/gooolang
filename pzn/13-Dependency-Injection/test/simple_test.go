@@ -30,3 +30,11 @@ func TestSimpleServiceSuccess(t *testing.T) {
 	assert.Nil(t, err)
 	assert.NotNil(t, service)
 }
+
+func TestFooBarUsingValue(t *testing.T) {
+	first := simple.InitializedFooBarUsingValue()
+	second := simple.InitializedFooBarUsingValue()
+
+	assert.Same(t, first.Foo, second.Foo)
+	assert.Same(t, first.Bar, second.Bar)
+}
