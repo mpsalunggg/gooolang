@@ -79,6 +79,22 @@ var (
 	_wireFileValue = os.Stdin
 )
 
+func InitializedConfiguration() *Configuration {
+	application := NewApplication()
+	configuration := application.Configuration
+	return configuration
+}
+
+func InitializedOrderService() *OrderService {
+	config := NewConfig()
+	databaseConfig := config.Database
+	databaseClient := NewDatabaseClient(databaseConfig)
+	mailConfig := config.Mail
+	mailer := NewMailer(mailConfig)
+	orderService := NewOrderService(databaseClient, mailer)
+	return orderService
+}
+
 // injector.go:
 
 var fooSet = wire.NewSet(NewFooRepisotory, NewFooService)

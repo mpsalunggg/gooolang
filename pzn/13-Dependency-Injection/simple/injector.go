@@ -66,3 +66,24 @@ func InitializedReader() io.Reader {
 	wire.Build(wire.InterfaceValue(new(io.Reader), os.Stdin))
 	return nil
 }
+
+func InitializedConfiguration() *Configuration {
+	wire.Build(
+		NewApplication,
+		wire.FieldsOf(new(*Application), "Configuration"),
+	)
+
+	return nil
+}
+
+func InitializedOrderService() *OrderService {
+	wire.Build(
+		NewConfig,
+		wire.FieldsOf(new(*Config), "Database", "Mail"),
+		NewDatabaseClient,
+		NewMailer,
+		NewOrderService,
+	)
+
+	return nil
+}
