@@ -27,3 +27,25 @@ Content-Type: application/json
 ### Delete category
 DELETE http://localhost:8181/api/categories/1
 X-API-Key: RAHASIA
+
+### Create product
+POST http://localhost:8181/api/products
+X-API-Key: RAHASIA
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 15000000,
+  "categoryId": 1
+}
+
+### Create product, category tidak ada (404)
+POST http://localhost:8181/api/products
+X-API-Key: RAHASIA
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 15000000,
+  "categoryId": 999
+}

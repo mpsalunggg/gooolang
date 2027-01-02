@@ -18,18 +18,31 @@ import (
 
 // Injectors from injector.go:
 
-func InitializedServer() *http.Server {
+func InitializedServer() (*http.Server, func(), error) {
+	config := app.NewConfig()
+	serverConfig := config.Server
 	categoryRepository := repository.NewCategoryRepository()
-	db := app.NewDB()
+	databaseConfig := config.Database
+	db, cleanup, err := app.NewDB(databaseConfig)
+	if err != nil {
+		return nil, nil, err
+	}
 	validate := app.NewValidator()
 	categoryService := service.NewCategoryService(categoryRepository, db, validate)
 	categoryController := controller.NewCategoryController(categoryService)
-	router := app.NewRouter(categoryController)
+	productRepositoryImpl := repository.NewProductRepository()
+	productServiceImpl := service.NewProductService(productRepositoryImpl, categoryRepository, db, validate)
+	productControllerImpl := controller.NewProductController(productServiceImpl)
+	router := app.NewRouter(categoryController, productControllerImpl)
 	authMiddleware := middleware.NewAuthMiddleware(router)
-	server := app.NewServer(authMiddleware)
-	return server
+	server := app.NewServer(serverConfig, authMiddleware)
+	return server, func() {
+		cleanup()
+	}, nil
 }
 
 // injector.go:
 
 var categorySet = wire.NewSet(repository.NewCategoryRepository, service.NewCategoryService, controller.NewCategoryController)
+
+var productSet = wire.NewSet(repository.NewProductRepository, wire.Bind(new(repository.ProductRepository), new(*repository.ProductRepositoryImpl)), service.NewProductService, wire.Bind(new(service.ProductService), new(*service.ProductServiceImpl)), controller.NewProductController, wire.Bind(new(controller.ProductController), new(*controller.ProductControllerImpl)))

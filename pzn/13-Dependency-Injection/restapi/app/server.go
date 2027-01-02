@@ -5,9 +5,9 @@ import (
 	"net/http"
 )
 
-func NewServer(authMiddleware *middleware.AuthMiddleware) *http.Server {
+func NewServer(config *ServerConfig, authMiddleware *middleware.AuthMiddleware) *http.Server {
 	return &http.Server{
-		Addr:    "localhost:8181",
+		Addr:    config.Addr,
 		Handler: authMiddleware,
 	}
 }

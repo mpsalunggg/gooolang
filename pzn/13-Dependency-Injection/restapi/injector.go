@@ -21,15 +21,27 @@ var categorySet = wire.NewSet(
 	controller.NewCategoryController,
 )
 
-func InitializedServer() *http.Server {
+func InitializedServer() (*http.Server, func(), error) {
 	wire.Build(
+		app.NewConfig,
+		wire.FieldsOf(new(*app.Config), "Database", "Server"),
 		app.NewDB,
 		app.NewValidator,
 		categorySet,
+		productSet,
 		app.NewRouter,
 		wire.Bind(new(http.Handler), new(*httprouter.Router)),
 		middleware.NewAuthMiddleware,
 		app.NewServer,
 	)
-	return nil
+	return nil, nil, nil
 }
+
+var productSet = wire.NewSet(
+	repository.NewProductRepository,
+	wire.Bind(new(repository.ProductRepository), new(*repository.ProductRepositoryImpl)),
+	service.NewProductService,
+	wire.Bind(new(service.ProductService), new(*service.ProductServiceImpl)),
+	controller.NewProductController,
+	wire.Bind(new(controller.ProductController), new(*controller.ProductControllerImpl)),
+)
